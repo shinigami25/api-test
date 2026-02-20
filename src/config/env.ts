@@ -14,6 +14,8 @@ const envSchema = z.object({
   MONGO_URI: z.string().url(),
   REDIS_HOST: z.string().min(1),
   REDIS_PORT: z.string().transform(Number).pipe(z.number().positive()),
+  JWT_SECRET: z.string().min(32),
+  JWT_EXPIRES_IN: z.string().default('7d'),
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -43,6 +43,12 @@ jest.mock('../src/config/redis', () => ({
 jest.mock('../src/config/database.pg', () => ({
   AppDataSource: {
     isInitialized: true,
+    getRepository: jest.fn().mockReturnValue({
+      findOne: jest.fn(),
+      create: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+    }),
   },
   connectPostgres: jest.fn().mockResolvedValue(undefined),
 }));
@@ -101,6 +107,25 @@ jest.mock('../src/repositories/product.pg.repository', () => ({
 
 jest.mock('../src/repositories/product.mongo.repository', () => ({
   productMongoRepository: mockMongoRepo,
+}));
+
+// Mock user-related modules
+jest.mock('../src/repositories/user.pg.repository', () => ({
+  UserRepository: {
+    findByEmail: jest.fn(),
+    findById: jest.fn(),
+    create: jest.fn(),
+    update: jest.fn(),
+  },
+}));
+
+jest.mock('../src/services/auth.service', () => ({
+  AuthService: {
+    register: jest.fn(),
+    login: jest.fn(),
+    generateToken: jest.fn(),
+    verifyToken: jest.fn(),
+  },
 }));
 
 import request from 'supertest';

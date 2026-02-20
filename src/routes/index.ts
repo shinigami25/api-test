@@ -3,11 +3,13 @@ import mongoose from 'mongoose';
 import { AppDataSource } from '../config/database.pg';
 import { getRedisStatus, RedisStatus } from '../config/redis';
 import productsRoutes from './products.routes';
+import usersRoutes from './users.routes';
 
 const router = Router();
 
-// Mount product routes
+// Mount routes
 router.use('/products', productsRoutes);
+router.use('/users', usersRoutes);
 
 interface HealthResponse {
   status: 'ok';
