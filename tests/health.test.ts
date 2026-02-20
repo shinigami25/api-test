@@ -16,6 +16,27 @@ jest.mock('../src/config/database.pg');
 jest.mock('../src/config/database.mongo');
 jest.mock('../src/config/redis');
 
+// Mock repositories
+jest.mock('../src/repositories/product.pg.repository', () => ({
+  productPgRepository: {
+    findAll: jest.fn().mockResolvedValue([]),
+    findById: jest.fn().mockResolvedValue(null),
+    create: jest.fn().mockResolvedValue({}),
+    update: jest.fn().mockResolvedValue(null),
+    delete: jest.fn().mockResolvedValue(false),
+  },
+}));
+
+jest.mock('../src/repositories/product.mongo.repository', () => ({
+  productMongoRepository: {
+    findAll: jest.fn().mockResolvedValue([]),
+    findById: jest.fn().mockResolvedValue(null),
+    create: jest.fn().mockResolvedValue({}),
+    update: jest.fn().mockResolvedValue(null),
+    delete: jest.fn().mockResolvedValue(false),
+  },
+}));
+
 // Mock mongoose
 jest.mock('mongoose', () => ({
   connect: jest.fn().mockResolvedValue(undefined),

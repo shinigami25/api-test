@@ -2,8 +2,12 @@ import { Router, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { AppDataSource } from '../config/database.pg';
 import { getRedisStatus, RedisStatus } from '../config/redis';
+import productsRoutes from './products.routes';
 
 const router = Router();
+
+// Mount product routes
+router.use('/products', productsRoutes);
 
 interface HealthResponse {
   status: 'ok';
